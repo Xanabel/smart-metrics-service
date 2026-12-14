@@ -1,0 +1,54 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: smart-metrics-service:1.2.0
+    container_name: smart-metrics-app
+
+    ports:
+      - "127.0.0.1:8082:8080"
+
+    environment:
+      PORT: "8080"
+      REDIS_ADDR: "redis:6379"
+      WINDOW_SIZE: "50"
+      ANOMALY_THRESHOLD: "2.0"
+      CACHE_TTL_SECONDS: "300"
+      ENABLE_PPROF: "false"
+
+    depends_on:
+      redis:
+        condition: service_healthy
+
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7.4.2-alpine
+    container_name: smart-metrics-redis
+
+    command:
+      - redis-server
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - volatile-lru
+
+    volumes:
+      - redis_data:/data
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  redis_data:
+

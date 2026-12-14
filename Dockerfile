@@ -1,0 +1,30 @@
+FROM golang:1.24.13 AS builder
+
+WORKDIR /app
+
+COPY go.mod go.sum ./
+
+RUN go mod download
+
+COPY . .
+
+RUN CGO_ENABLED=0 GOOS=linux go build \
+    -trimpath \
+    -ldflags="-s -w" \
+    -o smart-metrics-service .
+
+FROM alpine:3.22
+
+RUN apk add --no-cache ca-certificates \
+    && addgroup -S appgroup \
+    && adduser -S appuser -G appgroup
+
+WORKDIR /app
+
+COPY --from=builder /app/smart-metrics-service .
+
+USER appuser
+
+EXPOSE 8080
+
+CMD ["./smart-metrics-service"]

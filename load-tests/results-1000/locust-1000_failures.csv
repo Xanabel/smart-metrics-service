@@ -1,0 +1,3 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+POST,POST /ingest,CatchResponseError('HTTP 0'),26,2026-12-10T21:36:54Z,2026-12-10T21:37:14Z
+GET,GET /analyze,CatchResponseError('HTTP 404'),7,2026-12-10T21:36:18Z,2026-12-10T21:36:18Z

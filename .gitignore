@@ -1,0 +1,65 @@
+# IDE and local settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Go build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/bin/
+/dist/
+/smart-metrics-service
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.kubeconfig
+kubeconfig
+secrets.yaml
+secret.yaml
+*-secret.yaml
+*-secrets.yaml
+
+# Generated Helm manifests
+/k8s/*-rendered.yaml
+
+# Temporary Docker archives
+*.tar
+*.tar.gz
+
+# Backup files
+*.bak
+/docs/backup-*/
+
+# Python and Locust temporary files
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# Local archives
+*.zip
+*.rar
+*.7z
+

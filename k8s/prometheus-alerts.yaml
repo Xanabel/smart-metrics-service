@@ -1,0 +1,13 @@
+serverFiles:
+  alerting_rules.yml:
+    groups:
+      - name: smart-metrics-alerts
+        rules:
+          - alert: HighAnomalyRate
+            expr: sum(increase(anomalous_events_total{namespace="smart-metrics",app="smart-metrics"}[1m])) > 5
+            for: 0s
+            labels:
+              severity: warning
+            annotations:
+              summary: "High anomaly rate detected"
+              description: "More than 5 anomalies per minute detected by Smart Metrics Service."

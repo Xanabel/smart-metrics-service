@@ -1,0 +1,2 @@
+﻿"Version","Sequence","Replicas","TargetRPS","ServerHitMs","ServerBypassMs","ServerReductionPercent","ServerSpeedup","ServerTargetAchieved","ClientHitMs","ClientBypassMs","ClientReductionPercent","ClientTargetAchieved","TotalRequests","TotalFailures"
+"1.2.0","458440","2","500","1,36547618371511","1,9928251203092","31,4803808021426","1,45943601512495","True","24","21","-14,2857142857143","False","119775","0"

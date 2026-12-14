@@ -1,0 +1,66 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: locust-cache-bypass
+  namespace: smart-metrics
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: locust
+        benchmark: cache-bypass
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: locust
+          image: locustio/locust:2.47.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - "-f"
+            - "/mnt/locust/locustfile.py"
+            - "--headless"
+            - "--host"
+            - "http://nginx-ingress-controller.nginx-ingress.svc.cluster.local"
+            - "--users"
+            - "100"
+            - "--spawn-rate"
+            - "100"
+            - "--run-time"
+            - "2m"
+            - "--csv"
+            - "/results/locust-cache-bypass"
+            - "--csv-full-history"
+            - "--html"
+            - "/results/locust-cache-bypass.html"
+          env:
+            - name: REQUESTS_PER_USER
+              value: "5"
+            - name: CACHE_MODE
+              value: "off"
+            - name: EXPECTED_SEQUENCE
+              value: "458440"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+          volumeMounts:
+            - name: locust-script
+              mountPath: /mnt/locust
+              readOnly: true
+            - name: results
+              mountPath: /results
+      securityContext:
+        fsGroup: 1000
+      volumes:
+        - name: locust-script
+          configMap:
+            name: locust-cache-script
+        - name: results
+          persistentVolumeClaim:
+            claimName: locust-results
+
+

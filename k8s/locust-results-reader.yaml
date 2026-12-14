@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: locust-results-reader
+  namespace: smart-metrics
+spec:
+  restartPolicy: Never
+  containers:
+    - name: reader
+      image: redis:7.4.2-alpine
+      imagePullPolicy: IfNotPresent
+      command: ["sleep", "3600"]
+      volumeMounts:
+        - name: results
+          mountPath: /results
+          readOnly: true
+  volumes:
+    - name: results
+      persistentVolumeClaim:
+        claimName: locust-results
+        readOnly: true

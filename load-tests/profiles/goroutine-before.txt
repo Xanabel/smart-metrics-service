@@ -1,0 +1,37 @@
+﻿File: smart-metrics-service
+Build ID: 66f1dafb3945601a56e5c47fe02437ec9116e240
+Type: goroutine
+Time: 2026-12-10 21:55:40 UTC
+Showing nodes accounting for 39, 97.50% of 40 total
+Showing top 30 nodes out of 63
+      flat  flat%   sum%        cum   cum%
+        36 90.00% 90.00%         36 90.00%  runtime.gopark
+         1  2.50% 92.50%          1  2.50%  runtime.goroutineProfileWithLabels
+         1  2.50% 95.00%          1  2.50%  runtime.notetsleepg
+         1  2.50% 97.50%          1  2.50%  syscall.Syscall
+         0     0% 97.50%         23 57.50%  bufio.(*Reader).Peek
+         0     0% 97.50%          1  2.50%  bufio.(*Reader).ReadSlice
+         0     0% 97.50%         24 60.00%  bufio.(*Reader).fill
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*Client).Process
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*Cmd).readReply
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*Script).EvalSha (inline)
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*Script).Run
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*baseClient)._process
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*baseClient)._process.func1
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*baseClient).process
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*baseClient).withConn
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.(*hooksMixin).processHook (inline)
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.cmdable.EvalSha
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9.cmdable.eval
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9/internal/pool.(*Conn).WithReader
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9/internal/proto.(*Reader).ReadLine
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9/internal/proto.(*Reader).ReadReply
+         0     0% 97.50%          1  2.50%  github.com/redis/go-redis/v9/internal/proto.(*Reader).readLine
+         0     0% 97.50%          1  2.50%  internal/poll.(*FD).Accept
+         0     0% 97.50%         29 72.50%  internal/poll.(*FD).Read
+         0     0% 97.50%         29 72.50%  internal/poll.(*pollDesc).wait
+         0     0% 97.50%         29 72.50%  internal/poll.(*pollDesc).waitRead (inline)
+         0     0% 97.50%          1  2.50%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 97.50%         29 72.50%  internal/poll.runtime_pollWait
+         0     0% 97.50%          1  2.50%  main.main
+         0     0% 97.50%          5 12.50%  main.main.MetricsMiddleware.func4

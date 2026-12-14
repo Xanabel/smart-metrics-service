@@ -1,0 +1,45 @@
+architecture: standalone
+
+image:
+  registry: docker.io
+  repository: bitnami/redis
+  tag: latest
+  digest: "sha256:94663aefa4f26531c1f63dfe3d0ea175c45a6b70cd3d30323324a86d928532b0"
+  pullPolicy: IfNotPresent
+
+auth:
+  enabled: false
+
+commonConfiguration: |-
+  appendonly yes
+  appendfsync everysec
+  save ""
+  maxmemory 128mb
+  maxmemory-policy volatile-lru
+
+master:
+  count: 1
+
+  persistence:
+    enabled: true
+    storageClass: standard
+    size: 1Gi
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+
+  service:
+    type: ClusterIP
+    ports:
+      redis: 6379
+
+metrics:
+  enabled: false
+
+volumePermissions:
+  enabled: false

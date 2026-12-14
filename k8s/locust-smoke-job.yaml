@@ -1,0 +1,47 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: locust-smoke
+  namespace: smart-metrics
+spec:
+  backoffLimit: 0
+  template:
+    metadata:
+      labels:
+        app: locust
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: locust
+          image: locustio/locust:2.47.0
+          imagePullPolicy: IfNotPresent
+          args:
+            - "-f"
+            - "/mnt/locust/locustfile.py"
+            - "--headless"
+            - "--host"
+            - "http://nginx-ingress-controller.nginx-ingress.svc.cluster.local"
+            - "--users"
+            - "10"
+            - "--spawn-rate"
+            - "10"
+            - "--run-time"
+            - "30s"
+          env:
+            - name: REQUESTS_PER_USER
+              value: "5"
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
+          volumeMounts:
+            - name: locust-script
+              mountPath: /mnt/locust
+              readOnly: true
+      volumes:
+        - name: locust-script
+          configMap:
+            name: locust-script

@@ -1,0 +1,37 @@
+﻿File: smart-metrics-service
+Build ID: 66f1dafb3945601a56e5c47fe02437ec9116e240
+Type: inuse_space
+Time: 2026-12-10 21:55:33 UTC
+Showing nodes accounting for 2567.07kB, 100% of 2567.07kB total
+Showing top 30 nodes out of 37
+      flat  flat%   sum%        cum   cum%
+  516.01kB 20.10% 20.10%   516.01kB 20.10%  io.init.func1
+     514kB 20.02% 40.12%      514kB 20.02%  bufio.NewReaderSize (inline)
+     513kB 19.98% 60.11%      513kB 19.98%  runtime.allocm
+  512.05kB 19.95% 80.05%   512.05kB 19.95%  runtime.acquireSudog
+  512.01kB 19.95%   100%   512.01kB 19.95%  strings.(*Builder).grow
+         0     0%   100%   516.01kB 20.10%  bufio.(*Writer).Flush
+         0     0%   100%      514kB 20.02%  bufio.NewReader (inline)
+         0     0%   100%   512.01kB 19.95%  github.com/prometheus/client_golang/prometheus.BuildFQName
+         0     0%   100%   512.01kB 19.95%  github.com/prometheus/client_golang/prometheus.NewCounter
+         0     0%   100%   512.01kB 19.95%  github.com/prometheus/client_golang/prometheus/promauto.Factory.NewCounter
+         0     0%   100%   512.01kB 19.95%  github.com/prometheus/client_golang/prometheus/promauto.NewCounter (inline)
+         0     0%   100%   516.01kB 20.10%  io.Copy (inline)
+         0     0%   100%   516.01kB 20.10%  io.CopyN
+         0     0%   100%   516.01kB 20.10%  io.copyBuffer
+         0     0%   100%   516.01kB 20.10%  io.discard.ReadFrom
+         0     0%   100%   516.01kB 20.10%  net/http.(*chunkWriter).Write
+         0     0%   100%   516.01kB 20.10%  net/http.(*chunkWriter).writeHeader
+         0     0%   100%  1030.01kB 40.12%  net/http.(*conn).serve
+         0     0%   100%   516.01kB 20.10%  net/http.(*response).finishRequest
+         0     0%   100%      514kB 20.02%  net/http.newBufioReader
+         0     0%   100%   512.05kB 19.95%  runtime.chanrecv
+         0     0%   100%   512.05kB 19.95%  runtime.chanrecv1
+         0     0%   100%   512.01kB 19.95%  runtime.doInit (inline)
+         0     0%   100%   512.01kB 19.95%  runtime.doInit1
+         0     0%   100%   512.01kB 19.95%  runtime.main
+         0     0%   100%      513kB 19.98%  runtime.mstart
+         0     0%   100%      513kB 19.98%  runtime.mstart0
+         0     0%   100%      513kB 19.98%  runtime.mstart1
+         0     0%   100%      513kB 19.98%  runtime.newm
+         0     0%   100%      513kB 19.98%  runtime.resetspinning

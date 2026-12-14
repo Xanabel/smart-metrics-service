@@ -1,0 +1,38 @@
+﻿File: smart-metrics-service
+Build ID: 66f1dafb3945601a56e5c47fe02437ec9116e240
+Type: alloc_space
+Time: 2026-12-10 21:55:36 UTC
+Showing nodes accounting for 168.34MB, 95.69% of 175.92MB total
+Dropped 48 nodes (cum <= 0.88MB)
+Showing top 30 nodes out of 115
+      flat  flat%   sum%        cum   cum%
+   38.52MB 21.90% 21.90%   118.03MB 67.09%  smart-metrics-service/cache.(*RedisCache).AppendHistory
+      35MB 19.90% 41.79%    50.01MB 28.42%  encoding/json.Unmarshal
+      24MB 13.64% 55.44%       24MB 13.64%  github.com/redis/go-redis/v9/internal/proto.(*Reader).readStringReply
+   15.50MB  8.81% 64.25%    15.50MB  8.81%  encoding/json.(*decodeState).object
+    6.17MB  3.51% 67.75%    10.68MB  6.07%  compress/flate.NewWriter
+       6MB  3.41% 71.17%        6MB  3.41%  net/textproto.readMIMEHeader
+       3MB  1.71% 72.87%    29.50MB 16.77%  github.com/redis/go-redis/v9/internal/proto.(*Reader).readSlice
+       3MB  1.71% 74.58%        4MB  2.27%  context.(*cancelCtx).propagateCancel
+       3MB  1.71% 76.28%    29.50MB 16.77%  github.com/redis/go-redis/v9/internal/proto.(*Reader).ReadReply
+    2.50MB  1.42% 77.71%        3MB  1.71%  encoding/json.Marshal
+    2.50MB  1.42% 79.13%        6MB  3.41%  smart-metrics-service/cache.(*RedisCache).SetLatest
+    2.50MB  1.42% 80.55%     2.50MB  1.42%  encoding/json.NewDecoder
+    2.50MB  1.42% 81.97%     2.50MB  1.42%  net/http.Header.Clone
+    2.14MB  1.22% 83.19%     2.14MB  1.22%  compress/flate.(*compressor).initDeflate (inline)
+       2MB  1.14% 84.32%        2MB  1.14%  sync.(*Pool).pinSlow
+       2MB  1.14% 85.46%     8.50MB  4.83%  net/http.readRequest
+       2MB  1.14% 86.60%        2MB  1.14%  smart-metrics-service/analytics.(*Engine).Analyze
+       2MB  1.14% 87.74%        2MB  1.14%  encoding/json.(*scanner).pushParseState
+    1.80MB  1.02% 88.76%     4.51MB  2.56%  compress/flate.(*compressor).init
+    1.53MB  0.87% 89.63%     1.53MB  0.87%  regexp.(*bitState).reset
+    1.50MB  0.85% 90.48%     1.50MB  0.85%  net/textproto.MIMEHeader.Set
+    1.16MB  0.66% 91.14%     1.16MB  0.66%  runtime/pprof.StartCPUProfile
+       1MB  0.57% 91.71%        1MB  0.57%  bufio.NewReaderSize
+       1MB  0.57% 92.28%        1MB  0.57%  encoding/json.(*Decoder).refill
+       1MB  0.57% 92.85%     9.50MB  5.40%  net/http.(*conn).readRequest
+       1MB  0.57% 93.42%       31MB 17.62%  github.com/redis/go-redis/v9.cmdable.eval
+       1MB  0.57% 93.99%        1MB  0.57%  context.(*cancelCtx).Done
+       1MB  0.57% 94.56%        1MB  0.57%  time.newTimer
+       1MB  0.57% 95.12%        1MB  0.57%  net.(*conn).Read
+       1MB  0.57% 95.69%        1MB  0.57%  time.Time.MarshalJSON

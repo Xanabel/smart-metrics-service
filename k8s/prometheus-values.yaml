@@ -1,0 +1,32 @@
+server:
+  retention: 3d
+  persistentVolume:
+    enabled: true
+    storageClass: standard
+    size: 2Gi
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: 1000m
+      memory: 768Mi
+  global:
+    scrape_interval: 15s
+    evaluation_interval: 15s
+
+alertmanager:
+  enabled: true
+  persistence:
+    enabled: true
+    storageClass: standard
+    size: 1Gi
+
+kube-state-metrics:
+  enabled: true
+
+prometheus-node-exporter:
+  enabled: true
+
+prometheus-pushgateway:
+  enabled: false

@@ -1,0 +1,35 @@
+controller:
+  replicaCount: 1
+
+  nginxplus: false
+
+  ingressClass:
+    name: nginx
+    create: true
+    setAsDefaultIngress: false
+
+  enableCustomResources: false
+  enableSnippets: false
+  allowEmptyIngressHost: true
+
+  service:
+    type: LoadBalancer
+    externalTrafficPolicy: Cluster
+
+    httpPort:
+      enable: true
+      port: 80
+
+    httpsPort:
+      enable: false
+
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 1000m
+      memory: 512Mi
+
+  telemetryReporting:
+    enable: false
